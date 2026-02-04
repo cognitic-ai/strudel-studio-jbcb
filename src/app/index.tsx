@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SymbolView } from "expo-symbols";
-import AC from "@bacons/apple-colors";
+import colors from "@/components/colors";
 import StrudelRepl from "@/components/strudel-repl";
 import PresetCard from "@/components/preset-card";
 import { patternPresets, PatternPreset } from "@/components/pattern-presets";
@@ -41,7 +41,7 @@ export default function MusicMakerScreen() {
       <View
         style={{
           flex: 1,
-          backgroundColor: isDark ? AC.systemBackground : "#f5f5f7",
+          backgroundColor: isDark ? "#000000" : "#f5f5f7",
         }}
       >
         <View
@@ -66,14 +66,16 @@ export default function MusicMakerScreen() {
             <SymbolView
               name="chevron.left"
               size={18}
-              tintColor={AC.systemBlue}
+              tintColor={colors.systemBlue}
             />
-            <Text style={{ color: AC.systemBlue, fontSize: 17 }}>Presets</Text>
+            <Text style={{ color: colors.systemBlue, fontSize: 17 }}>
+              Presets
+            </Text>
           </Pressable>
           {selectedPreset && (
             <Text
               style={{
-                color: AC.label,
+                color: colors.label,
                 fontSize: 17,
                 fontWeight: "600",
               }}
@@ -113,7 +115,7 @@ export default function MusicMakerScreen() {
         >
           <View
             style={{
-              backgroundColor: AC.secondarySystemBackground,
+              backgroundColor: colors.secondarySystemBackground,
               borderRadius: 12,
               borderCurve: "continuous",
               padding: 16,
@@ -126,10 +128,10 @@ export default function MusicMakerScreen() {
               <SymbolView
                 name="info.circle"
                 size={16}
-                tintColor={AC.secondaryLabel}
+                tintColor={colors.secondaryLabel}
               />
-              <Text style={{ color: AC.secondaryLabel, fontSize: 13 }}>
-                Tip: Press ▶️ or Ctrl+Enter to play
+              <Text style={{ color: colors.secondaryLabel, fontSize: 13 }}>
+                Tip: Press the play button or Ctrl+Enter to play
               </Text>
             </View>
           </View>
@@ -142,7 +144,7 @@ export default function MusicMakerScreen() {
     <ScrollView
       style={{
         flex: 1,
-        backgroundColor: isDark ? AC.systemBackground : "#f5f5f7",
+        backgroundColor: isDark ? "#000000" : "#f5f5f7",
       }}
       contentContainerStyle={{
         paddingTop: insets.top + 100,
@@ -156,7 +158,7 @@ export default function MusicMakerScreen() {
             style={{
               fontSize: 28,
               fontWeight: "700",
-              color: AC.label,
+              color: colors.label,
             }}
           >
             Create Music
@@ -164,7 +166,7 @@ export default function MusicMakerScreen() {
           <Text
             style={{
               fontSize: 17,
-              color: AC.secondaryLabel,
+              color: colors.secondaryLabel,
               lineHeight: 24,
             }}
           >
@@ -177,8 +179,8 @@ export default function MusicMakerScreen() {
           onPress={handleOpenBlank}
           style={({ pressed }) => ({
             backgroundColor: pressed
-              ? AC.tertiarySystemBackground
-              : AC.secondarySystemBackground,
+              ? colors.tertiarySystemBackground
+              : colors.secondarySystemBackground,
             borderRadius: 20,
             borderCurve: "continuous",
             padding: 20,
@@ -194,7 +196,7 @@ export default function MusicMakerScreen() {
               height: 56,
               borderRadius: 14,
               borderCurve: "continuous",
-              backgroundColor: AC.systemBlue,
+              backgroundColor: colors.systemBlue,
               alignItems: "center",
               justifyContent: "center",
             }}
@@ -206,7 +208,7 @@ export default function MusicMakerScreen() {
               style={{
                 fontSize: 18,
                 fontWeight: "600",
-                color: AC.label,
+                color: colors.label,
               }}
             >
               Blank Canvas
@@ -214,7 +216,7 @@ export default function MusicMakerScreen() {
             <Text
               style={{
                 fontSize: 14,
-                color: AC.secondaryLabel,
+                color: colors.secondaryLabel,
               }}
             >
               Start with an empty editor
@@ -223,7 +225,7 @@ export default function MusicMakerScreen() {
           <SymbolView
             name="chevron.right"
             size={16}
-            tintColor={AC.tertiaryLabel}
+            tintColor={colors.tertiaryLabel}
           />
         </Pressable>
 
@@ -232,7 +234,7 @@ export default function MusicMakerScreen() {
             style={{
               fontSize: 20,
               fontWeight: "600",
-              color: AC.label,
+              color: colors.label,
             }}
           >
             Presets
@@ -257,7 +259,7 @@ export default function MusicMakerScreen() {
 
         <View
           style={{
-            backgroundColor: AC.secondarySystemBackground,
+            backgroundColor: colors.secondarySystemBackground,
             borderRadius: 16,
             borderCurve: "continuous",
             padding: 20,
@@ -271,7 +273,7 @@ export default function MusicMakerScreen() {
                 height: 44,
                 borderRadius: 12,
                 borderCurve: "continuous",
-                backgroundColor: AC.systemPurple,
+                backgroundColor: colors.systemPurple,
                 alignItems: "center",
                 justifyContent: "center",
               }}
@@ -283,7 +285,7 @@ export default function MusicMakerScreen() {
                 style={{
                   fontSize: 17,
                   fontWeight: "600",
-                  color: AC.label,
+                  color: colors.label,
                 }}
               >
                 What is Strudel?
@@ -293,7 +295,7 @@ export default function MusicMakerScreen() {
           <Text
             style={{
               fontSize: 15,
-              color: AC.secondaryLabel,
+              color: colors.secondaryLabel,
               lineHeight: 22,
             }}
             selectable
@@ -310,7 +312,7 @@ export default function MusicMakerScreen() {
             style={{
               fontSize: 20,
               fontWeight: "600",
-              color: AC.label,
+              color: colors.label,
             }}
           >
             Quick Reference
@@ -318,7 +320,7 @@ export default function MusicMakerScreen() {
 
           <View
             style={{
-              backgroundColor: AC.secondarySystemBackground,
+              backgroundColor: colors.secondarySystemBackground,
               borderRadius: 16,
               borderCurve: "continuous",
               overflow: "hidden",
@@ -339,7 +341,7 @@ export default function MusicMakerScreen() {
                   alignItems: "center",
                   padding: 14,
                   borderBottomWidth: index < 5 ? 0.5 : 0,
-                  borderBottomColor: AC.separator,
+                  borderBottomColor: colors.separator,
                 }}
               >
                 <Text
@@ -347,7 +349,7 @@ export default function MusicMakerScreen() {
                     fontSize: 14,
                     fontFamily:
                       process.env.EXPO_OS === "ios" ? "Menlo" : "monospace",
-                    color: AC.systemBlue,
+                    color: colors.systemBlue,
                     flex: 1,
                   }}
                   selectable
@@ -357,7 +359,7 @@ export default function MusicMakerScreen() {
                 <Text
                   style={{
                     fontSize: 14,
-                    color: AC.secondaryLabel,
+                    color: colors.secondaryLabel,
                   }}
                 >
                   {item.desc}

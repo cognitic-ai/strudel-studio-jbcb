@@ -1,6 +1,6 @@
 import { Pressable, Text, View } from "react-native";
 import { SymbolView } from "expo-symbols";
-import AC from "@bacons/apple-colors";
+import colors from "./colors";
 import { PatternPreset } from "./pattern-presets";
 
 interface PresetCardProps {
@@ -19,10 +19,10 @@ export default function PresetCard({
       onPress={onPress}
       style={({ pressed }) => ({
         backgroundColor: isSelected
-          ? AC.systemBlue
+          ? colors.systemBlue
           : pressed
-          ? AC.tertiarySystemBackground
-          : AC.secondarySystemBackground,
+          ? colors.tertiarySystemBackground
+          : colors.secondarySystemBackground,
         borderRadius: 16,
         borderCurve: "continuous",
         padding: 16,
@@ -41,7 +41,7 @@ export default function PresetCard({
           borderCurve: "continuous",
           backgroundColor: isSelected
             ? "rgba(255, 255, 255, 0.2)"
-            : AC.tertiarySystemBackground,
+            : colors.tertiarySystemBackground,
           alignItems: "center",
           justifyContent: "center",
         }}
@@ -49,14 +49,14 @@ export default function PresetCard({
         <SymbolView
           name={preset.icon as any}
           size={22}
-          tintColor={isSelected ? "white" : AC.systemBlue}
+          tintColor={isSelected ? "white" : colors.systemBlue}
         />
       </View>
       <Text
         style={{
           fontSize: 15,
           fontWeight: "600",
-          color: isSelected ? "white" : AC.label,
+          color: isSelected ? "white" : colors.label,
         }}
         numberOfLines={1}
       >
@@ -65,7 +65,7 @@ export default function PresetCard({
       <Text
         style={{
           fontSize: 12,
-          color: isSelected ? "rgba(255, 255, 255, 0.8)" : AC.secondaryLabel,
+          color: isSelected ? "rgba(255, 255, 255, 0.8)" : colors.secondaryLabel,
         }}
         numberOfLines={2}
       >
